@@ -1,0 +1,49 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>هلال</title><link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Reem+Kufi:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/app.css"></head><body>
+<header><h1>هلال</h1><p>سكينةٌ في كل يوم</p></header>
+<main>
+<section id="home">
+ <div class="arch"><time id="clock"></time><div id="hijri"></div><div id="greg"></div><div id="city"></div><strong id="next"></strong></div>
+ <p id="status" role="status"></p><ul id="times"></ul>
+ <button id="monthBtn">جدول الشهر</button><div id="month" class="scroll"></div>
+</section>
+<section id="quran" hidden>
+ <button id="resume">متابعة القراءة</button><ol id="surahs"></ol>
+ <div id="reader" hidden><div class="bar"><button id="back">السور</button><button id="play">تشغيل</button><button id="repeat" aria-pressed="false">تكرار الآية</button></div><h2 id="sname"></h2><div id="ayahs"></div></div>
+</section>
+<section id="qibla" hidden>
+ <div id="dial"><span>ش</span><i id="needle">🕋</i></div><p id="bearing"></p>
+ <button id="compass">تشغيل البوصلة</button>
+ <p>ضع الهاتف أفقياً بعيداً عن المعادن وحرّكه على شكل 8 للمعايرة.</p>
+</section>
+<section id="tasbih" hidden>
+ <select id="dhikr"></select><button id="addDhikr">إضافة ذكر</button>
+ <button id="count">0</button><button id="zero">تصفير</button>
+</section>
+<section id="settings" hidden>
+ <fieldset><legend>الأذان</legend>
+  <button id="preview">تجربة الأذان</button>
+  <label>مستوى الصوت (والتطبيق مفتوح)<input id="volume" type="range" min="0" max="1" step="0.05"></label>
+  <label>صوت آخر (للمتصفح فقط)<input id="adhanFile" type="file" accept="audio/*"></label><button id="useDefault">الرجوع للأذان الأساسي</button>
+  <div id="toggles"></div><p id="bg" role="status"></p>
+ </fieldset>
+ <fieldset><legend>المواقيت والموقع</legend>
+  <label>المدينة<select id="citySel"></select></label><button id="gps">استخدم موقعي</button>
+  <label>طريقة الحساب<select id="method"></select></label>
+  <label>حساب العصر<select id="school"><option value="0">الجمهور</option><option value="1">الحنفي</option></select></label>
+  <label>تعديل التاريخ الهجري<input id="adjust" type="number" min="-2" max="2"></label>
+ </fieldset>
+ <fieldset><legend>العرض</legend>
+  <label>حجم خط القرآن<input id="font" type="range" min="22" max="44"></label>
+  <label>المظهر<select id="theme"><option value="dark">داكن</option><option value="light">فاتح</option></select></label>
+  <label><input id="vibrate" type="checkbox"> الاهتزاز عند التسبيح</label>
+ </fieldset>
+ <button id="reset">إعادة ضبط التطبيق</button>
+</section>
+</main>
+<div id="alert" role="alertdialog" hidden><div class="arch"><h2 id="alertName"></h2><button id="stop">إيقاف الأذان</button></div></div>
+<nav><button data-tab="home">الرئيسية</button><button data-tab="quran">القرآن</button><button data-tab="qibla">القبلة</button><button data-tab="tasbih">التسبيح</button><button data-tab="settings">الإعدادات</button></nav>
+<script src="js/store.js"></script><script src="js/prayer.js"></script><script src="js/quran.js"></script><script src="js/tools.js"></script><script src="js/notify.js"></script><script src="js/app.js"></script>
+</body></html>
